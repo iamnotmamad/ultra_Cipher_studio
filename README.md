@@ -62,7 +62,7 @@ Ultra Cipher Pro uses modern cryptographic standards including:
 ## 📸 Screenshot
 
 <p align="center">
-<img src="assets/screenshot-1.png" width="900">
+<img src="assets/image1.png" width="900">
 </p>
 
 ---
