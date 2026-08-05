@@ -51,7 +51,7 @@ Ultra Cipher Pro یک نرم‌افزار رومیزی متن‌باز است ک
 ## 📸 تصویر برنامه
 
 <p align="center">
-<img src="assets/screenshot.png" width="900">
+<img src="assets/image2.png" width="900">
 </p>
 
 ---
