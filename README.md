@@ -90,7 +90,6 @@ assets/
 README.md
 README.fa.md
 requirements.txt
-LICENSE
 app.py
 ```
 
