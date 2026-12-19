@@ -727,7 +727,7 @@ class MainWindow(QMainWindow):
         QMessageBox.about(self, "About Ultra Cipher Pro", f"""
 <b>Ultra Cipher Pro v{__version__}</b><br/>
 AES-256-GCM encryption studio — GUI · TUI · CLI · REST API<br/><br/>
-Author: Mohammad Taha Bakhshi<br/>
+Author: iamnotmamad<br/>
 Email: iamnotmamad@chmail.ir<br/><br/>
 Security is a right, not a privilege.
 """)

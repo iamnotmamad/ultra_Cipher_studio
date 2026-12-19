@@ -9,7 +9,7 @@ description = "Ultra Cipher Pro — AES-256-GCM encryption studio (GUI, TUI, CLI
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Mohammad Taha Bakhshi" }]
+authors = [{ name = "iamnotmamad" }]
 keywords = ["encryption", "aes-gcm", "security", "cli", "tui"]
 dependencies = [
     "cryptography>=42",
