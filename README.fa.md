@@ -1,94 +1,97 @@
 <div dir="rtl">
 
-# 🔐 Ultra Cipher Pro
+# 🔐 Ultra Cipher Pro 2.0
 
-### استودیوی حرفه‌ای رمزنگاری با استانداردهای سازمانی
+### استودیوی حرفه‌ای رمزنگاری — رابط گرافیکی · ترمینال (TUI) · خط فرمان (CLI) · API
 
-نرم‌افزاری متن‌باز برای رمزنگاری اسناد، فایل‌ها و پروژه‌ها با استفاده از الگوریتم‌های مدرن رمزنگاری.
+رمزنگاری متن و فایل با AES-256-GCM، مدیریت امن کلید، پروژه‌های رمزنگاری‌شده (`.ucp`)،
+بازیابی پس از خرابی و سازگاری کامل با نسخه ۱.x — حالا با کد ماژولار و چهار رابط کاربری.
 
 🇬🇧 **English:** [README.md](README.md)
 
 ---
 
-## 📖 معرفی
-
-Ultra Cipher Pro یک نرم‌افزار رومیزی متن‌باز است که با زبان Python توسعه داده شده و محیطی حرفه‌ای برای مدیریت فایل‌های رمزنگاری‌شده فراهم می‌کند.
-
-این برنامه علاوه بر رمزنگاری فایل‌ها، امکاناتی مانند مدیریت پروژه، بازیابی اطلاعات، مدیریت کلیدها و محیط کاری مدرن را در اختیار کاربران قرار می‌دهد.
-
----
-
 ## ✨ قابلیت‌ها
 
-- 🔐 رمزنگاری AES-256-GCM
-- 🔑 مدیریت کلیدها
-- 📁 پروژه‌های رمزنگاری (.ucp)
-- 📄 رمزنگاری متن و فایل
-- ⚡ رمزنگاری فایل‌های حجیم
-- 💾 ذخیره و بازیابی خودکار
-- 📊 بخش آمار
-- 📝 ثبت فعالیت‌ها
-- 🛡 بررسی امنیت سیستم
-- 🌙 رابط کاربری مدرن
-- 🖥 محیط کاری چندسندی
-- ⚙ توسعه یافته با Python و CustomTkinter
+- 🔐 رمزنگاری واقعی **AES-256-GCM** برای متن و فایل (استریم، مخصوص فایل‌های حجیم)
+- 🖥 رابط گرافیکی دسکتاپ با **PySide6 (Qt)**، فونت **وزیرمتن** و آیکون‌های SVG
+- ⌨️ رابط ترمینالی (TUI با Textual) و خط فرمان کامل (CLI)
+- 🌐 **REST API** بدون وضعیت (FastAPI) با احراز هویت اختیاری `X-API-Key`
+- 🔑 تولید کلید مستر با CSPRNG (`secrets`) — طول ۱۰۰۰ کاراکتر، سازگار با فرمت قدیم
+- 📁 پروژه‌های `.ucp` با کلید رمزنگاری‌شده توسط رمز پروژه (هرگز Plaintext ذخیره نمی‌شود)
+- 💾 بازیابی خودکار پس از کرش (فایل‌های `0600`، بدون حذف هنگام خروج)
+- 📂 سازگاری خواندن فایل‌های نسخه ۱.x ‏(v1/v2 و متن قدیمی) — رمزنگاری جدید همیشه AES است
+- 🛡 بررسی امنیتی مشورتی سیستم (بدون مسدود کردن کاربر)
+- 🧩 معماری ماژولار: یک هسته مشترک (`CipherService`) زیر هر چهار رابط
 
----
+## 🎬 نمایش‌ها
+
+### خط فرمان (CLI)
+
+![CLI demo](assets/demo/cli.gif)
+
+### ترمینال (TUI)
+
+![TUI demo](assets/demo/tui.gif)
+
+### رابط گرافیکی (GUI)
+
+![GUI demo](assets/demo/gui.gif)
+
+## 🚀 نصب و اجرا
+
+```bash
+pip install .            # هسته + CLI
+pip install ".[gui]"     # + رابط گرافیکی
+pip install ".[tui]"     # + رابط ترمینالی
+pip install ".[api]"     # + REST API
+pip install ".[all]"     # همه‌چیز
+
+ultra-cipher gui         # برنامه دسکتاپ
+ultra-cipher tui         # ترمینال
+ultra-cipher serve       # API روی http://127.0.0.1:8000
+python app.py            # لانچر قدیمی (همان GUI جدید)
+```
+
+```bash
+ultra-cipher keygen --charset ascii --out my.key
+ultra-cipher encrypt-text --text "سلام دنیا 🔐" --key-file my.key --out ct.txt
+ultra-cipher encrypt-file report.pdf --key-file my.key
+ultra-cipher decrypt-file report.pdf.enc --key-file my.key
+ultra-cipher security-check --json
+```
 
 ## 🛡 امنیت
 
-الگوریتم‌ها و روش‌های امنیتی مورد استفاده:
+- AES-256-GCM + PBKDF2-HMAC-SHA256 با ۶۰۰٬۰۰۰ تکرار، Salt و IV تصادفی برای هر داده
+- فرمت فایل v3 با نسخه ۱.x کاملاً سازگار است (دوطرفه)
+- کلید مستر در پروژه فقط به‌صورت رمزنگاری‌شده ذخیره می‌شود؛ رمز پروژه اجباری است
+- API بدون ذخیره‌سازی کلید/متن — خروجی در لاگ ثبت نمی‌شود
 
-- AES-256-GCM
-- Authentication Tag
-- PBKDF2-HMAC-SHA256
-- Salt تصادفی
-- IV تصادفی
-- مدیریت امن کلیدها
+## 📂 ساختار پروژه
 
----
-
-## 📸 تصویر برنامه
-
-<p align="center">
-<img src="assets/image2.png" width="900">
-</p>
-
----
-
-## 🚀 نصب
-
-```bash
-git clone https://github.com/USERNAME/UltraCipherPro.git
-
-cd UltraCipherPro
-
-pip install -r requirements.txt
-
-python app.py
+```
+src/ultra_cipher/
+  crypto.py   legacy.py   keys.py   project.py
+  service.py  storage.py  security.py  config.py  errors.py
+  cli.py  api.py  tui.py  gui/ (PySide6 + Vazirmatn + icons)
+tests/                     تست‌های هسته، CLI و API
 ```
 
----
+## 🧪 توسعه
 
-## ❤️ مشارکت
-
-از مشارکت شما استقبال می‌شود.
-
-در صورت تمایل پروژه را Fork کرده و Pull Request ارسال کنید.
-
----
+```bash
+pip install -e ".[all,dev]"
+python -m pytest
+```
 
 ## 📜 مجوز
 
-این پروژه تحت مجوز MIT منتشر شده است.
-
----
+MIT — فایل `LICENSE` را ببینید.
 
 <div align="center">
 
 **امنیت، حق مسلم هر کاربر است.**
-
-⭐ اگر از پروژه خوشتان آمد، به آن ستاره بدهید.
 
 </div>
 

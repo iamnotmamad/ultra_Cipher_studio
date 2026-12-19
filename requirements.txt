@@ -1,3 +1,7 @@
-cryptography
-customtkinter
-psutil
+# Desktop app (GUI + core). For CLI/API/TUI-only installs see pyproject extras:
+#   pip install .            core + CLI
+#   pip install ".[api]"     REST API        pip install ".[tui]"   terminal UI
+#   pip install ".[gui]"     desktop GUI     pip install ".[all]"   everything
+cryptography>=42
+PySide6>=6.7
+psutil>=5.9

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultra-cipher-pro"
+version = "2.0.0"
+description = "Ultra Cipher Pro — AES-256-GCM encryption studio (GUI, TUI, CLI, REST API)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mohammad Taha Bakhshi" }]
+keywords = ["encryption", "aes-gcm", "security", "cli", "tui"]
+dependencies = [
+    "cryptography>=42",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.7"]
+tui = ["textual>=0.60"]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+security = ["psutil>=5.9"]
+dev = ["pytest>=8", "httpx>=0.27"]
+# Everything at once:
+all = ["ultra-cipher-pro[gui,tui,api,security]"]
+
+[project.scripts]
+ultra-cipher = "ultra_cipher.cli:main"
+ultra-cipher-gui = "ultra_cipher.gui.app:run_gui"
+ultra-cipher-tui = "ultra_cipher.tui:run_tui"
+ultra-cipher-api = "ultra_cipher.api:run_server"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"ultra_cipher.gui" = ["icons/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
