@@ -105,6 +105,8 @@ MIT — فایل `LICENSE` را ببینید.
 - **GitHub:** [@iamnotmamad](https://github.com/iamnotmamad)
 - **Telegram channel · کانال تلگرام:** [@persiabot_org](https://t.me/persiabot_org)
 - **Instagram · اینستاگرام:** [@persia.bot.official](https://www.instagram.com/persia.bot.official/)
+- **Twitter/X · توییتر:** [@persiabot](https://x.com/persiabot)
+- **YouTube · یوتیوب:** [@persiabot](https://youtube.com/@persiabot)
 - **Hugging Face:** [@mamadmm](https://huggingface.co/mamadmm)
 - **Simorgh on Cafe Bazaar · سیمرغ در کافه‌بازار:** [org.persia.simorgh.lab](https://cafebazaar.ir/app/org.persia.simorgh.lab)
 - **Simorgh on Myket · سیمرغ در مایکت:** [org.persia.simorgh.lab](https://myket.ir/app/org.persia.simorgh.lab)
