@@ -148,14 +148,23 @@ def decrypt_file(in_path, out_path, key: str, password: str = "",
     with open(in_path, "r", encoding="utf-8") as fin:
         header = fin.readline().strip()
         if header == FILE_HEADER_V3:
-            salt = base64.b64decode(fin.readline())
-            iterations = int(fin.readline().strip())
-            key_bytes = _derive(key + password, salt, iterations)
+            try:
+                salt = base64.b64decode(fin.readline().strip(), validate=True)
+                iterations = int(fin.readline().strip())
+                if not salt or iterations < 1:
+                    raise ValueError("bad salt/iterations")
+                key_bytes = _derive(key + password, salt, iterations)
+            except ValueError as exc:
+                raise DecryptionError("Malformed v3 file header (corrupted .enc file).") from exc
             size = max(in_path.stat().st_size, 1)
             consumed = 0
             with open(out_path, "wb") as fout:
                 for line in _chunk_lines(fin):  # streamed, never whole-file in RAM
-                    fout.write(_decrypt_packet(base64.b64decode(line), key_bytes))
+                    try:
+                        packet = base64.b64decode(line, validate=True)
+                    except ValueError as exc:
+                        raise DecryptionError("Malformed v3 chunk (corrupted .enc file).") from exc
+                    fout.write(_decrypt_packet(packet, key_bytes))
                     consumed += len(line) + len(CHUNK_SEPARATOR)
                     if progress_cb:
                         progress_cb(min(consumed / size, 1.0))
@@ -180,7 +189,13 @@ def decrypt_file(in_path, out_path, key: str, password: str = "",
 def _decrypt_legacy_chunks(fin, out_path, key, password, progress_cb, *, encoding: str) -> None:
     with open(out_path, "wb") as fout:
         for line in _chunk_lines(fin):
-            raw = base64.b64decode(line) if encoding == "b64" else legacy.char_string_to_bytes(line)
+            if encoding == "b64":
+                try:
+                    raw = base64.b64decode(line, validate=True)
+                except ValueError as exc:
+                    raise DecryptionError("Malformed legacy chunk (corrupted .enc file).") from exc
+            else:
+                raw = legacy.char_string_to_bytes(line)
             fout.write(legacy.decrypt_chunk(raw, key, password))
             if progress_cb:
                 progress_cb(0.5)  # exact share unknown without a pre-pass; completion = 1.0
