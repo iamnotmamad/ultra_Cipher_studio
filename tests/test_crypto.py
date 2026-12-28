@@ -7,6 +7,7 @@ from pathlib import Path
 
 from ultra_cipher import legacy
 from ultra_cipher.crypto import decrypt_file, encrypt_file
+from ultra_cipher.errors import DecryptionError
 from ultra_cipher.keys import generate_master_key
 from ultra_cipher.service import CipherService
 
@@ -59,6 +60,20 @@ class FileTests(unittest.TestCase):
             FAST.encrypt_file(src, enc, KEY)
             with self.assertRaises(Exception):
                 FAST.decrypt_file(enc, Path(td) / "x", "nope")
+
+    def test_corrupt_v3_header_is_typed_error(self):
+        # Corrupt .enc must raise DecryptionError (CLI exit 1), not a raw
+        # binascii/ValueError traceback.
+        with tempfile.TemporaryDirectory() as td:
+            for name, body in [
+                ("bad-salt.enc", "ULTRA_CIPHER_AES256GCM_v3\n!!!not-base64!!!\n1000\n"),
+                ("bad-iters.enc", "ULTRA_CIPHER_AES256GCM_v3\naGVsbG8=\nnot-a-number\n"),
+                ("truncated.enc", "ULTRA_CIPHER_AES256GCM_v3\n"),
+            ]:
+                src = Path(td) / name
+                src.write_text(body, encoding="utf-8")
+                with self.assertRaises(DecryptionError):
+                    FAST.decrypt_file(src, Path(td) / "out", KEY)
 
 
 class LegacyCompatTests(unittest.TestCase):
