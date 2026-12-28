@@ -150,7 +150,7 @@ in `src/ultra_cipher/gui/icons/`.
 
 ```bash
 pip install -e ".[all,dev]"
-python -m pytest            # 21 tests: crypto, legacy interop, projects, CLI, API, TUI
+python -m pytest            # 22 tests: crypto, legacy interop, projects, CLI, API, TUI
 QT_QPA_PLATFORM=offscreen python -m ultra_cipher.gui.app   # headless GUI smoke test
 ```
 
